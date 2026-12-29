@@ -58,5 +58,12 @@ module Lint
       redis.pfadd('{1}bar', %w[a b c foo])
       assert_equal true, redis.pfmerge('{1}baz', '{1}foo', '{1}bar')
     end
+
+    def test_pfmerge_with_array_source_keys
+      redis.pfadd('{1}foo', 's1')
+      redis.pfadd('{1}bar', 's2')
+      assert_equal true, redis.pfmerge('{1}baz', ['{1}foo', '{1}bar'])
+      assert_equal 2, redis.pfcount('{1}baz')
+    end
   end
 end

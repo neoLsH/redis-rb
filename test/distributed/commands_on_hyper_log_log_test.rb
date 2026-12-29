@@ -20,4 +20,10 @@ class TestDistributedCommandsOnHyperLogLog < Minitest::Test
       assert r.pfcount('res', 'foo', 'bar')
     end
   end
+
+  def test_pfmerge_with_array_source_keys_on_different_nodes
+    assert_raises Redis::Distributed::CannotDistribute do
+      r.pfmerge('res', ['foo', 'bar'])
+    end
+  end
 end
